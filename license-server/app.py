@@ -117,6 +117,80 @@ def create_license():
     save_licenses(licenses)
     return jsonify({'success': True, 'message': 'License created'})
 
+@app.route('/api/license/update_password', methods=['POST'])
+def update_password():
+    """Update license password"""
+    data = request.form
+    email = data.get('email')
+    old_password = data.get('old_password')
+    new_password = data.get('new_password')
+    license_key = data.get('license_key')
+    
+    if not all([email, old_password, new_password, license_key]):
+        return jsonify({'success': False, 'message': 'All fields required'})
+    
+    licenses = load_licenses()
+    
+    # Find license by email and verify old password
+    license_data = None
+    license_key_found = None
+    for key, license_info in licenses.items():
+        if (license_info.get('contact_email') == email and 
+            license_info.get('password') == old_password and
+            license_info.get('license_key') == license_key):
+            license_data = license_info
+            license_key_found = key
+            break
+    
+    if not license_data:
+        return jsonify({'success': False, 'message': 'Invalid credentials or license not found'})
+    
+    # Update password
+    licenses[license_key_found]['password'] = new_password
+    licenses[license_key_found]['last_updated'] = datetime.now().isoformat()
+    
+    save_licenses(licenses)
+    
+    return jsonify({'success': True, 'message': 'Password updated successfully'})
+
+@app.route('/api/license/reset_password', methods=['POST'])
+def reset_password():
+    """Reset license password (admin only)"""
+    data = request.form
+    email = data.get('email')
+    new_password = data.get('new_password')
+    admin_key = data.get('admin_key')
+    
+    # Simple admin key check (you can make this more secure)
+    if admin_key != "maz_admin_2024":
+        return jsonify({'success': False, 'message': 'Invalid admin key'})
+    
+    if not email or not new_password:
+        return jsonify({'success': False, 'message': 'Email and new password required'})
+    
+    licenses = load_licenses()
+    
+    # Find license by email
+    license_data = None
+    license_key_found = None
+    for key, license_info in licenses.items():
+        if license_info.get('contact_email') == email:
+            license_data = license_info
+            license_key_found = key
+            break
+    
+    if not license_data:
+        return jsonify({'success': False, 'message': 'License not found'})
+    
+    # Update password
+    licenses[license_key_found]['password'] = new_password
+    licenses[license_key_found]['last_updated'] = datetime.now().isoformat()
+    licenses[license_key_found]['password_reset_by'] = 'admin'
+    
+    save_licenses(licenses)
+    
+    return jsonify({'success': True, 'message': 'Password reset successfully'})
+
 @app.route('/')
 def home():
     return jsonify({'message': 'Unseen Elementz License Server v1.0', 'status': 'online'})
