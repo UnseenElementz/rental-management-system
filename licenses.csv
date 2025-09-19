@@ -1,0 +1,2 @@
+license_id,agency_name,contact_email,contact_phone,license_key,password,active,seats,created_at,expires_at,notes,last_used,machine_ids
+9f947e57-633f-4650-a5c3-39662bdb2153,Test Agency,test@example.com,01234567890,TZ-E699B7B9-8A6E1267,EOVUa4xR,True,10,2025-09-19 15:25:15,2026-09-14,Test license for development,,

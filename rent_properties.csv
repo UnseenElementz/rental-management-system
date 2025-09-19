@@ -1,0 +1,2 @@
+property_name,tenant,rent_amount,rent_due_date,landlord_name,landlord_email,commission_amount,gas_safety_expiry,gas_safety_pdf_path,elec_cert_expiry,elec_cert_pdf_path,elec_start_reading,gas_start_reading,water_start_reading,council_tax_ref,arrears_balance,credit_balance
+27 the sheddings,maz,700.0,2025-11-09,shibby,,40.0,,,,,,,,,0,0.0

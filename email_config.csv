@@ -1,0 +1,3 @@
+email,password,smtp_server,smtp_port
+,,smtp-mail.outlook.com,587
+
